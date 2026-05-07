@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Cart{% endblock %}
+{% block product %}
+<div class="content">
+    <h1>Your Cart</h1>
+
+    <table class="menu-table">
+        <tr>
+            <th>Sl No</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.item }}</td>
+            <td>{{ item.get_food_type_display }}</td>
+            <td>Rs.{{ item.price }}</td>
+            <td>
+                <a class="remove-link" href="{% url 'removefromcart' item.id %}">Remove</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Your cart is empty.</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p class="total">Total: Rs.{{ total }}</p>
+    <div class="nav-box">
+        <a href="{% url 'menu' %}">Back to Menu</a>
+        {% if cart_items %}
+            <a href="{% url 'paymentpage' %}">Checkout</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

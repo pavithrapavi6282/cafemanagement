@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block product %}
+<div class="dashboard-page">
+    <section class="dashboard-heading">
+        <div>
+            <h1>Dashboard</h1>
+            <p>Manage menu products from your cafe dashboard.</p>
+        </div>
+        <a class="primary-action" href="{% url 'addproduct' %}">Add Product</a>
+    </section>
+
+    <section class="dashboard-stats">
+        <div>
+            <strong>{{ products|length }}</strong>
+            <span>Total Products</span>
+        </div>
+        <div>
+            <strong>{{ veg_count }}</strong>
+            <span>Veg</span>
+        </div>
+        <div>
+            <strong>{{ non_veg_count }}</strong>
+            <span>Non-Veg</span>
+        </div>
+        <div>
+            <strong>{{ order_count }}</strong>
+            <span>Orders</span>
+        </div>
+    </section>
+
+    <section class="dashboard-panel order-panel">
+        <div class="panel-heading">
+            <h2>Recent Orders</h2>
+            <a class="inline-action" href="{% url 'orders' %}">View All</a>
+        </div>
+        <table class="dashboard-table">
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Payment</th>
+            </tr>
+            {% for order in recent_orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.customer_name }}</td>
+                <td>Rs.{{ order.total }}</td>
+                <td>{{ order.get_payment_status_display }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">No orders yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <section class="dashboard-panel">
+        <h2>Products</h2>
+        <table class="dashboard-table">
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Price</th>
+                <th>Actions</th>
+            </tr>
+            {% for product in products %}
+            <tr>
+                <td>
+                    {% if product.image %}
+                        <img class="table-thumb" src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                        <span class="table-placeholder">{{ product.name|first }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ product.name }}</td>
+                <td>{{ product.item }}</td>
+                <td>{{ product.get_food_type_display }}</td>
+                <td>Rs.{{ product.price }}</td>
+                <td class="table-actions">
+                    <a href="{% url 'editproduct' product.id %}">Edit</a>
+                    <a class="danger-link" href="{% url 'deleteproduct' product.id %}">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">
+                    No products added yet.
+                    <a class="inline-action" href="{% url 'addproduct' %}">Add Product</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+</div>
+{% endblock %}

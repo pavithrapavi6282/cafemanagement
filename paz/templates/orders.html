@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Orders{% endblock %}
+{% block product %}
+<div class="dashboard-page">
+    <section class="dashboard-heading">
+        <div>
+            <h1>Orders</h1>
+            <p>View paid customer orders from checkout.</p>
+        </div>
+        <a class="primary-action" href="{% url 'dashboard' %}">Dashboard</a>
+    </section>
+
+    <section class="dashboard-panel">
+        <h2>Paid Orders</h2>
+        <table class="dashboard-table">
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Items</th>
+                <th>Total</th>
+                <th>Payment</th>
+                <th>Date</th>
+            </tr>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>
+                    {{ order.customer_name }}
+                    {% if order.phone %}<br><span class="muted-text">{{ order.phone }}</span>{% endif %}
+                </td>
+                <td>
+                    {% for item in order.items.all %}
+                        <div>{{ item.product_name }} - Rs.{{ item.price }}</div>
+                    {% endfor %}
+                </td>
+                <td>Rs.{{ order.total }}</td>
+                <td>{{ order.get_payment_status_display }}{% if order.card_last4 %} ending {{ order.card_last4 }}{% endif %}</td>
+                <td>{{ order.created_at|date:"d M Y, h:i A" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No orders yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+</div>
+{% endblock %}

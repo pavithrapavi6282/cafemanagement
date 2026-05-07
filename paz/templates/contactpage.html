@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Contact Page{% endblock %}
+{% block product %}
+<div class="container">
+    <h1>Contact Us</h1>
+    <p>Welcome to our cafe management website.</p>
+
+    <div class="info">
+        <h3>Address</h3>
+        <p>PAZ Cafe, Chittur, Palakkad, Kerala</p>
+
+        <h3>Phone Number</h3>
+        <p>+91 6282252572</p>
+
+        <h3>Email</h3>
+        <p>paz@gmail.com</p>
+
+        <h3>Opening Time</h3>
+        <p>9:00 AM to 10:00 PM</p>
+    </div>
+
+    <h2>Send Message</h2>
+
+    <form>
+        <label>Name:</label>
+        <input type="text" placeholder="Enter your name">
+
+        <label>Email:</label>
+        <input type="email" placeholder="Enter your email">
+
+        <label>Message:</label>
+        <textarea rows="5" placeholder="Your message"></textarea>
+
+        <button type="submit">Send</button>
+    </form>
+</div>
+{% endblock %}

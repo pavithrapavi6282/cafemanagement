@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Order Successful{% endblock %}
+{% block product %}
+<div class="content">
+    <h1>Payment Successful</h1>
+
+    {% if order %}
+        <p class="info">Order #{{ order.id }} has been placed and marked as {{ order.get_payment_status_display }}.</p>
+        <table class="menu-table">
+            <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Type</th>
+                <th>Price</th>
+            </tr>
+            {% for item in order.items.all %}
+            <tr>
+                <td>{{ item.product_name }}</td>
+                <td>{{ item.category }}</td>
+                <td>{{ item.food_type }}</td>
+                <td>Rs.{{ item.price }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <p class="total">Total Paid: Rs.{{ order.total }}</p>
+    {% else %}
+        <p class="info">Your payment was completed.</p>
+    {% endif %}
+
+    <div class="nav-box">
+        <a href="{% url 'menu' %}">Back to Menu</a>
+        {% if user.is_staff %}
+            <a href="{% url 'orders' %}">View Orders</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

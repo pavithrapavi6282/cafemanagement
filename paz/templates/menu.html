@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Menu{% endblock %}
+{% block product %}
+<div class="shop-page">
+    <section class="shop-heading">
+        <h1>Thejus Cafe Menu</h1>
+        <p>Fresh snacks, drinks, and cafe favorites ready to order.</p>
+        {% if user.is_staff %}
+        <div class="staff-actions">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'addproduct' %}">Add Product</a>
+        </div>
+        {% endif %}
+    </section>
+
+    <section class="shop-section">
+        <div class="section-title">
+            <h2>Veg</h2>
+            <span>{{ veg_items|length }} items</span>
+        </div>
+
+        <div class="product-grid">
+            {% for item in veg_items %}
+            <article class="product-card">
+                <div class="product-image">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                    {% else %}
+                        <div class="image-placeholder">{{ item.name|first }}</div>
+                    {% endif %}
+                    <span class="food-badge veg">Veg</span>
+                </div>
+                <div class="product-body">
+                    <p class="category">{{ item.item }}</p>
+                    <h3>{{ item.name }}</h3>
+                    <p class="details">{{ item.description|default:"Freshly prepared cafe item." }}</p>
+                    <div class="product-footer">
+                        <strong>Rs.{{ item.price }}</strong>
+                        <a href="{% url 'addtocart' item.id %}">Add</a>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <p class="empty-state">No veg menu items added yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="shop-section">
+        <div class="section-title">
+            <h2>Non-Veg</h2>
+            <span>{{ non_veg_items|length }} items</span>
+        </div>
+
+        <div class="product-grid">
+            {% for item in non_veg_items %}
+            <article class="product-card">
+                <div class="product-image">
+                    {% if item.image %}
+                        <img src="{{ item.image.url }}" alt="{{ item.name }}">
+                    {% else %}
+                        <div class="image-placeholder">{{ item.name|first }}</div>
+                    {% endif %}
+                    <span class="food-badge non-veg">Non-Veg</span>
+                </div>
+                <div class="product-body">
+                    <p class="category">{{ item.item }}</p>
+                    <h3>{{ item.name }}</h3>
+                    <p class="details">{{ item.description|default:"Freshly prepared cafe item." }}</p>
+                    <div class="product-footer">
+                        <strong>Rs.{{ item.price }}</strong>
+                        <a href="{% url 'addtocart' item.id %}">Add</a>
+                    </div>
+                </div>
+            </article>
+            {% empty %}
+            <p class="empty-state">No non-veg menu items added yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
